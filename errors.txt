@@ -1,0 +1,38 @@
+-------------------------------------------------------------
+-------------------------------------------------------------
+-------------------------------------------------------------
+ERR_1:
+    redis.exceptions.ConnectionError: Error -3 connecting to redis:6379. Temporary failure in name resolution.
+    10.244.0.1 - - [12/Oct/2025:21:32:36 +0000] "POST / HTTP/1.1" 500 265 "http://192.168.49.2:30004/" "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0"
+
+ROOT CAUSE:
+           redis service wasn't running.
+
+steps:
+    1-kubectl exec -it voting-app-pod -- sh
+    2-nslookup redis "not founded in voting app DNS"
+
+-------------------------------------------------------------
+-------------------------------------------------------------
+-------------------------------------------------------------
+ERR_2:
+    result app not change or work as expected
+
+ROOT CAUSE:
+           redis not working and get this through run   "kubectl logs pod/voting-app-pod"
+                                                        "kubectl logs pod/worker-app-pod"
+                                                        "kubectl logs pod/result-app-pod"
+
+                    "kubectl logs pod/worker-app-pod"
+                    
+                    OUTPUT:
+                    Connected to db
+                    Found redis at 10.108.223.29
+                    Connecting to redis
+                    Waiting for redis
+               
+                    after delete and re crearte redis and worker again all work fine
+
+-------------------------------------------------------------
+-------------------------------------------------------------
+-------------------------------------------------------------
